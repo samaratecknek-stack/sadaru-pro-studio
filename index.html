@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sadaru Pro Studio — Sinhala Caption, Photo & Video Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800;900&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #090d16;
+      --bg-2: #12192c;
+      --card: rgba(20, 28, 48, 0.88);
+      --card-border: rgba(255, 255, 255, 0.11);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent-1: #ff2e93;
+      --accent-2: #ff9e00;
+      --accent-3: #00e5ff;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Noto Sans Sinhala', 'Poppins', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 15% 10%, #1c1638 0%, var(--bg-1) 45%),
+                  radial-gradient(circle at 85% 90%, #0b2938 0%, var(--bg-2) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 12px 12px 48px;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: linear-gradient(120deg, rgba(255, 46, 147, 0.22), rgba(255, 158, 0, 0.18), rgba(0, 229, 255, 0.18));
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      backdrop-filter: blur(12px);
+      margin-bottom: 12px;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #ff7eb6, #ffd166, #67e8f9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.2px;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      color: var(--muted);
+      padding: 10px 8px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(255, 46, 147, 0.35), rgba(0, 229, 255, 0.28));
+      border-color: rgba(255, 255, 255, 0.32);
+      box-shadow: 0 8px 22px rgba(255, 46, 147, 0.18);
+    }
+
+    /* Panels */
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      backdrop-filter: blur(10px);
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sub-note {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Form Controls */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    textarea,
+    select {
+      width: 100%;
+      background: rgba(9, 13, 22, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent-3);
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-1);
+      cursor: pointer;
+    }
+
+    input[type="color"] {
+      width: 100%;
+      height: 38px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    button.btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    button.btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #fff;
+    }
+
+    .btn-cyan {
+      background: linear-gradient(135deg, #0284c7, var(--accent-3));
+      color: #041019;
+    }
+
+    .btn-dark {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-ok {
+      background: var(--ok);
+      color: #04150e;
+    }
+
+    /* Stage / Preview */
+    .stage-wrap {
+      position: relative;
+      background: #05070d;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 240px;
+    }
+
+    canvas#studioCanvas {
+      max-width: 100%;
+      max-height: 62vh;
+      width: auto;
+      height: auto;
+      display: block;
+      touch-action: none;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      font-size: 0.74rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      color: #bae6fd;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .chip:hover {
+      background: rgba(0, 229, 255, 0.22);
+    }
+
+    /* Video Player */
+    video#studioVideo {
+      width: 100%;
+      max-height: 320px;
+      border-radius: 14px;
+      background: #000;
+      display: block;
+    }
+
+    .video-caption-overlay {
+      margin-top: 8px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fde047;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .status-bar {
+      font-size: 0.76rem;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: #a7f3d0;
+      margin-top: 8px;
+    }
+
+    .ai-box {
+      background: rgba(9, 13, 22, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+      white-space: pre-wrap;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: #e2e8f0;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <div class="topbar">
+      <div class="brand">
+        <h1>Sadaru Pro Studio</h1>
+        <p>Sinhala Captions • Photo & Video Hub • Gemini AI Assistant</p>
+      </div>
+      <div class="badge-row">
+        <span class="pill">By Sadaru</span>
+        <span class="pill">Phone Ready</span>
+        <span class="pill">Free Web App</span>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="photoTab">1. Photo & Caption</button>
+      <button class="tab-btn" data-tab="videoTab">2. Video Studio</button>
+      <button class="tab-btn" data-tab="permTab">3. Phone Access</button>
+      <button class="tab-btn" data-tab="aiTab">4. Ask AI (Gemini)</button>
+    </div>
+
+    <!-- TAB 1: PHOTO & SINHALA CAPTION -->
+    <section id="photoTab" class="panel active">
+      <div class="card">
+        <div class="card-title">
+          <span>Canvas Preview (Caption එක ඇඟිල්ලෙන් Drag කරන්න පුළුවන්)</span>
+          <span id="canvasSizeBadge" class="pill">1280 × 720</span>
+        </div>
+
+        <div class="stage-wrap">
+          <canvas id="studioCanvas" width="1280" height="720"></canvas>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btnPickPhoto">📷 Photo තෝරන්න</button>
+          <button class="btn btn-dark" id="btnUndo">↩ Undo</button>
+          <button class="btn btn-dark" id="btnClearPhoto">🗑 Reset Canvas</button>
+          <button class="btn btn-ok" id="btnExportPng">⬇ Download PNG</button>
+        </div>
+        <input type="file" id="photoInput" accept="image/*" hidden />
+        <div id="photoStatus" class="status-bar">Ready — Photo එකක් upload කරන්න හෝ කෙලින්ම සිංහල caption එකක් හදන්න.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">ලස්සන සිංහල Caption & Style</div>
+
+        <label class="field-label" for="captionText">Sinhala Caption / Text</label>
+        <textarea id="captionText" placeholder="මෙතන සිංහල caption එක ලියන්න... උදා: අද දවසේ සුපිරිම මომන්ට් එක!"></textarea>
+
+        <div class="btn-row">
+          <button class="btn btn-cyan" id="btnVoiceSinhala">🎤 Voice Caption (සිංහල)</button>
+          <button class="btn btn-dark" id="btnApplyCaption">✨ Caption Canvas එකට දාන්න</button>
+          <button class="btn btn-dark" id="btnCenterCaption">🎯 Center කරන්න</button>
+        </div>
+
+        <div class="chip-list" id="sinhalaPresets">
+          <span class="chip" data-cap="අද දවසේ සුපිරිම මომන්ට් එක! ✨">සුපිරි මომන්ට් එක ✨</span>
+          <span class="chip" data-cap="හිතට දැනුණු වචන කිහිපයක්... 💫">හිතට දැනුණු වචන 💫</span>
+          <span class="chip" data-cap="අලුත් ගමනක ආරම්භය — Sadaru Studio">අලුත් ගමනක ආරම්භය</span>
+          <span class="chip" data-cap="සිනහවයි, මිත්‍රත්වයයි හැමදාම! 😄">සිනහවයි මිත්‍රත්වයයි</span>
+          <span class="chip" data-cap="මේක මඟහැරගන්න එපා! 🔥">මඟහැරගන්න එපා 🔥</span>
+        </div>
+
+        <div class="grid-3" style="margin-top: 12px;">
+          <div>
+            <label class="field-label" for="canvasPreset">Canvas Size</label>
+            <select id="canvasPreset">
+              <option value="1280x720">Thumbnail (1280×720)</option>
+              <option value="1080x1080">Square Post (1080×1080)</option>
+              <option value="1080x1920">Story / Reel (1080×1920)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="field-label" for="captionStyle">Caption Style</label>
+            <select id="captionStyle">
+              <option value="pill">Gradient Pill Box</option>
+              <option value="glow">Neon Glow Text</option>
+              <option value="cinema">Cinema Subtitle Bar</option>
+              <option value="poster">Poster Outline Bold</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="field-label" for="textColor">Text Color</label>
+            <input type="color" id="textColor" value="#ffffff" />
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 10px;">
+          <div>
+            <label class="field-label">Font Size: <span id="fontSizeVal">46</span>px</label>
+            <input type="range" id="fontSize" min="22" max="96" value="46" />
+          </div>
+          <div>
+            <label class="field-label">Brightness: <span id="brightVal">100</span>%</label>
+            <input type="range" id="brightness" min="40" max="160" value="100" />
+          </div>
+          <div>
+            <label class="field-label">Contrast: <span id="contrastVal">100</span>%</label>
+            <input type="range" id="contrast" min="40" max="160" value="100" />
+          </div>
+          <div>
+            <label class="field-label">Saturation: <span id="satVal">100</span>%</label>
+            <input type="range" id="saturation" min="0" max="200" value="100" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: VIDEO STUDIO -->
+    <section id="videoTab" class="panel">
+      <div class="card">
+        <div class="card-title">Video Preview, Trim & Frame Grabber</div>
+
+        <video id="studioVideo" controls playsinline></video>
+        <div id="videoCaptionPreview" class="video-caption-overlay">
+          වීඩියෝ caption එක මෙතන පෙනේවි
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btnPickVideo">🎬 Video තෝරන්න</button>
+          <button class="btn btn-cyan" id="btnSetStart">⏮ Start Point</button>
+          <button class="btn btn-cyan" id="btnSetEnd">⏭ End Point</button>
+          <button class="btn btn-ok" id="btnGrabFrame">📸 Frame → Photo Editor</button>
+        </div>
+        <input type="file" id="videoInput" accept="video/*" hidden />
+
+        <div class="grid-2" style="margin-top: 12px;">
+          <div>
+            <label class="field-label" for="videoSpeed">Playback Speed</label>
+            <select id="videoSpeed">
+              <option value="0.5">0.5x (Slow)</option>
+              <option value="1" selected>1.0x (Normal)</option>
+              <option value="1.25">1.25x</option>
+              <option value="1.5">1.5x (Fast)</option>
+              <option value="2">2.0x</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Trim Range Info</label>
+            <div id="trimInfo" class="status-bar" style="margin-top: 0;">Start: 0.0s • End: Auto</div>
+          </div>
+        </div>
+
+        <p class="sub-note" style="margin-top: 10px;">
+          Tip: Video එක play කරලා ඔයාට ඕන තැන <strong>"📸 Frame → Photo Editor"</strong> ඔබන්න — එතකොට ඒ frame එක Photo & Caption tab එකට ඇවිත් ලස්සන සිංහල caption දාලා PNG download කරන්න පුළුවන්.
+        </p>
+      </div>
+    </section>
+
+    <!-- TAB 3: PHONE ACCESS & PERMISSIONS -->
+    <section id="permTab" class="panel">
+      <div class="card">
+        <div class="card-title">Phone Access & Permissions Manager</div>
+        <p class="sub-note">
+          Phone එකෙන් තනියම වැඩ කරද්දී අවශ්‍ය permissions (Camera, Microphone / Voice, Files/Storage) එක තැනකින් request කරලා status බලාගන්න පුළුවන්.
+        </p>
+
+        <div class="btn-row" style="margin-top: 12px;">
+          <button class="btn btn-primary" id="btnReqMedia">📷 Camera & Mic Access ඉල්ලන්න</button>
+          <button class="btn btn-cyan" id="btnReqGallery">🖼 Gallery / Files තෝරන්න</button>
+          <button class="btn btn-dark" id="btnStopStream">⏹ Camera/Mic Off</button>
+        </div>
+
+        <div id="permStatus" class="status-bar">
+          Permissions Status: තවම request කරලා නැහැ. (HTTPS / GitHub Pages මත secure විදියට වැඩ කරයි.)
+        </div>
+
+        <video id="permPreview" autoplay playsinline muted style="width: 100%; max-height: 220px; border-radius: 12px; margin-top: 10px; display: none; background: #000;"></video>
+      </div>
+    </section>
+
+    <!-- TAB 4: ASK AI (GEMINI & STUDIO ASSISTANT) -->
+    <section id="aiTab" class="panel">
+      <div class="card">
+        <div class="card-title">Gemini & Sadaru Studio AI Assistant</div>
+        <p class="sub-note">
+          මෙතනින් සිංහල captions, video/photo ideas, සහ edit tips ගන්න පුළුවන්. Gemini API key එකක් දැම්මොත් live Gemini responses ගන්නත් පුළුවන්; නැතත් built-in studio generator එකෙන් instantly ideas ලැබෙනවා.
+        </p>
+
+        <div style="margin-top: 10px;">
+          <label class="field-label" for="geminiKey">Optional Gemini API Key (Browser එකේ පමණක් save වේ)</label>
+          <div class="grid-2">
+            <input type="password" id="geminiKey" placeholder="AIza... (Optional)" />
+            <button class="btn btn-dark" id="btnSaveKey">💾 Key Save කරන්න</button>
+          </div>
+        </div>
+
+        <div style="margin-top: 10px;">
+          <label class="field-label" for="aiPrompt">මොන ගැනද Idea / Caption ඕන?</label>
+          <textarea id="aiPrompt" placeholder="උදා: යාළුවො එක්ක ගිය ට්‍රිප් එකක photo එකකට ලස්සන සිංහල captions 5ක් දෙන්න"></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btnAskLocalAi">⚡ Instant Studio Captions</button>
+          <button class="btn btn-cyan" id="btnAskGeminiApi">✨ Ask Gemini API</button>
+          <button class="btn btn-dark" id="btnOpenGeminiWeb">🌐 Gemini Web Open</button>
+          <button class="btn btn-ok" id="btnCopyAi">📋 Copy Result</button>
+        </div>
+
+        <div id="aiOutput" class="ai-box">ආයුබෝවන්! මම ඔයාගේ Studio AI Assistant. උඩ prompt එකක් ලියලා "Instant Studio Captions" හෝ "Ask Gemini API" ඔබන්න.</div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Sadaru Pro Studio • Created for Sadaru • Runs smoothly on mobile browsers
+    </div>
+  </div>
+
+  <script>
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Canvas & Photo Editor State
+    const canvas = document.getElementById('studioCanvas');
+    const ctx = canvas.getContext('2d');
+    const photoInput = document.getElementById('photoInput');
+    const photoStatus = document.getElementById('photoStatus');
+    const captionInput = document.getElementById('captionText');
+    const videoCaptionPreview = document.getElementById('videoCaptionPreview');
+
+    let bgImage = null;
+    let historyStack = [];
+    let captionState = {
+      text: 'අද දවසේ සුපිරිම මომන්ට් එක! ✨',
+      x: canvas.width / 2,
+      y: canvas.height - 110,
+      dragging: false,
+      offsetX: 0,
+      offsetY: 0
+    };
+
+    function getFilterString() {
+      const b = document.getElementById('brightness').value;
+      const c = document.getElementById('contrast').value;
+      const s = document.getElementById('saturation').value;
+      return `brightness(${b}%) contrast(${c}%) saturate(${s}%)`;
+    }
+
+    function saveHistory() {
+      if (historyStack.length > 15) historyStack.shift();
+      historyStack.push({
+        text: captionState.text,
+        x: captionState.x,
+        y: captionState.y,
+        fontSize: document.getElementById('fontSize').value,
+        style: document.getElementById('captionStyle').value,
+        color: document.getElementById('textColor').value,
+        b: document.getElementById('brightness').value,
+        c: document.getElementById('contrast').value,
+        s: document.getElementById('saturation').value
+      });
+    }
+
+    function drawCaptionOnCanvas() {
+      const text = captionState.text.trim();
+      if (!text) return;
+
+      const fontSize = parseInt(document.getElementById('fontSize').value, 10) || 46;
+      const style = document.getElementById('captionStyle').value;
+      const color = document.getElementById('textColor').value;
+
+      ctx.save();
+      ctx.font = `800 ${fontSize}px 'Noto Sans Sinhala', 'Poppins', sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      const lines = text.split('\n');
+      const lineHeight = fontSize * 1.32;
+      const totalHeight = lines.length * lineHeight;
+      const startY = captionState.y - totalHeight / 2 + lineHeight / 2;
+
+      const maxLineWidth = Math.max(
+        ...lines.map(line => ctx.measureText(line).width),
+        120
+      );
+
+      if (style === 'pill') {
+        const padX = 28;
+        const padY = 16;
+        const boxW = Math.min(canvas.width - 40, maxLineWidth + padX * 2);
+        const boxH = totalHeight + padY * 2;
+        const boxX = captionState.x - boxW / 2;
+        const boxY = captionState.y - boxH / 2;
+        const grad = ctx.createLinearGradient(boxX, boxY, boxX + boxW, boxY + boxH);
+        grad.addColorStop(0, 'rgba(255, 46, 147, 0.86)');
+        grad.addColorStop(1, 'rgba(2, 132, 199, 0.86)');
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.roundRect(boxX, boxY, boxW, boxH, 24);
+        ctx.fill();
+      } else if (style === 'cinema') {
+        const boxH = totalHeight + 28;
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.78)';
+        ctx.fillRect(0, captionState.y - boxH / 2, canvas.width, boxH);
+      } else if (style === 'glow') {
+        ctx.shadowColor = '#00e5ff';
+        ctx.shadowBlur = 22;
+      }
+
+      lines.forEach((line, idx) => {
+        const yPos = startY + idx * lineHeight;
+        if (style === 'poster') {
+          ctx.lineWidth = Math.max(4, fontSize * 0.12);
+          ctx.strokeStyle = 'rgba(0, 0, 0, 0.9)';
+          ctx.strokeText(line, captionState.x, yPos);
+        }
+        ctx.fillStyle = color;
+        ctx.fillText(line, captionState.x, yPos);
+      });
+
+      ctx.restore();
+    }
+
+    function renderCanvas() {
+      ctx.save();
+      ctx.filter = 'none';
+      const bgGrad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      bgGrad.addColorStop(0, '#181332');
+      bgGrad.addColorStop(0.5, '#0f172a');
+      bgGrad.addColorStop(1, '#082f49');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      if (bgImage) {
+        ctx.filter = getFilterString();
+        const scale = Math.max(canvas.width / bgImage.width, canvas.height / bgImage.height);
+        const w = bgImage.width * scale;
+        const h = bgImage.height * scale;
+        const x = (canvas.width - w) / 2;
+        const y = (canvas.height - h) / 2;
+        ctx.drawImage(bgImage, x, y, w, h);
+      }
+
+      ctx.filter = 'none';
+      drawCaptionOnCanvas();
+      ctx.restore();
+    }
+
+    // Canvas preset change
+    document.getElementById('canvasPreset').addEventListener('change', (e) => {
+      const [w, h] = e.target.value.split('x').map(Number);
+      canvas.width = w;
+      canvas.height = h;
+      captionState.x = w / 2;
+      captionState.y = h - Math.max(90, h * 0.14);
+      document.getElementById('canvasSizeBadge').textContent = `${w} × ${h}`;
+      renderCanvas();
+    });
+
+    // Sliders & controls
+    ['fontSize', 'brightness', 'contrast', 'saturation'].forEach(id => {
+      const el = document.getElementById(id);
+      const labelMap = {
+        fontSize: 'fontSizeVal',
+        brightness: 'brightVal',
+        contrast: 'contrastVal',
+        saturation: 'satVal'
+      };
+      el.addEventListener('input', () => {
+        document.getElementById(labelMap[id]).textContent = el.value;
+        renderCanvas();
+      });
+    });
+
+    document.getElementById('captionStyle').addEventListener('change', renderCanvas);
+    document.getElementById('textColor').addEventListener('input', renderCanvas);
+
+    document.getElementById('btnApplyCaption').addEventListener('click', () => {
+      saveHistory();
+      captionState.text = captionInput.value || captionState.text;
+      videoCaptionPreview.textContent = captionState.text;
+      renderCanvas();
+      photoStatus.textContent = 'සිංහල caption එක canvas එකට දැම්මා!';
+    });
+
+    document.getElementById('btnCenterCaption').addEventListener('click', () => {
+      saveHistory();
+      captionState.x = canvas.width / 2;
+      captionState.y = canvas.height / 2;
+      renderCanvas();
+    });
+
+    document.querySelectorAll('#sinhalaPresets .chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        saveHistory();
+        const cap = chip.dataset.cap;
+        captionInput.value = cap;
+        captionState.text = cap;
+        videoCaptionPreview.textContent = cap;
+        renderCanvas();
+      });
+    });
+
+    // Drag caption on canvas (pointer events for mobile & touch)
+    function getCanvasCoords(evt) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      return {
+        x: (evt.clientX - rect.left) * scaleX,
+        y: (evt.clientY - rect.top) * scaleY
+      };
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      saveHistory();
+      const pt = getCanvasCoords(e);
+      captionState.dragging = true;
+      captionState.offsetX = pt.x - captionState.x;
+      captionState.offsetY = pt.y - captionState.y;
+      canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!captionState.dragging) return;
+      const pt = getCanvasCoords(e);
+      captionState.x = Math.max(40, Math.min(canvas.width - 40, pt.x - captionState.offsetX));
+      captionState.y = Math.max(30, Math.min(canvas.height - 30, pt.y - captionState.offsetY));
+      renderCanvas();
+    });
+
+    canvas.addEventListener('pointerup', () => {
+      captionState.dragging = false;
+    });
+
+    // Photo upload
+    document.getElementById('btnPickPhoto').addEventListener('click', () => photoInput.click());
+    photoInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          saveHistory();
+          bgImage = img;
+          renderCanvas();
+          photoStatus.textContent = `Photo loaded: ${file.name}`;
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('btnUndo').addEventListener('click', () => {
+      const prev = historyStack.pop();
+      if (!prev) {
+        photoStatus.textContent = 'Undo කරන්න තව step එකක් නැහැ.';
+        return;
+      }
+      captionState.text = prev.text;
+      captionState.x = prev.x;
+      captionState.y = prev.y;
+      captionInput.value = prev.text;
+      document.getElementById('fontSize').value = prev.fontSize;
+      document.getElementById('fontSizeVal').textContent = prev.fontSize;
+      document.getElementById('captionStyle').value = prev.style;
+      document.getElementById('textColor').value = prev.color;
+      document.getElementById('brightness').value = prev.b;
+      document.getElementById('brightVal').textContent = prev.b;
+      document.getElementById('contrast').value = prev.c;
+      document.getElementById('contrastVal').textContent = prev.c;
+      document.getElementById('saturation').value = prev.s;
+      document.getElementById('satVal').textContent = prev.s;
+      renderCanvas();
+      photoStatus.textContent = 'Undo සාර්ථකයි.';
+    });
+
+    document.getElementById('btnClearPhoto').addEventListener('click', () => {
+      saveHistory();
+      bgImage = null;
+      document.getElementById('brightness').value = 100;
+      document.getElementById('contrast').value = 100;
+      document.getElementById('saturation').value = 100;
+      document.getElementById('brightVal').textContent = '100';
+      document.getElementById('contrastVal').textContent = '100';
+      document.getElementById('satVal').textContent = '100';
+      renderCanvas();
+      photoStatus.textContent = 'Canvas reset කළා.';
+    });
+
+    document.getElementById('btnExportPng').addEventListener('click', () => {
+      renderCanvas();
+      const link = document.createElement('a');
+      link.download = `sadaru-studio-${Date.now()}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      photoStatus.textContent = 'PNG image එක download වෙමින් පවතී!';
+    });
+
+    // Sinhala Voice Caption (SpeechRecognition)
+    document.getElementById('btnVoiceSinhala').addEventListener('click', () => {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        photoStatus.textContent = 'මේ browser එකේ Voice Recognition support නැහැ — text box එකේ type කරන්න.';
+        return;
+      }
+      const rec = new SpeechRec();
+      rec.lang = 'si-LK';
+      rec.interimResults = false;
+      photoStatus.textContent = '🎤 කතා කරන්න (Sinhala)...';
+      rec.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        captionInput.value = transcript;
+        captionState.text = transcript;
+        videoCaptionPreview.textContent = transcript;
+        renderCanvas();
+        photoStatus.textContent = `Voice caption captured: "${transcript}"`;
+      };
+      rec.onerror = () => {
+        photoStatus.textContent = 'Mic permission හෝ voice capture එකේ ගැටලුවක් ආවා.';
+      };
+      rec.start();
+    });
+
+    // Video Studio
+    const studioVideo = document.getElementById('studioVideo');
+    const videoInput = document.getElementById('videoInput');
+    let trimStart = 0;
+    let trimEnd = null;
+
+    document.getElementById('btnPickVideo').addEventListener('click', () => videoInput.click());
+    videoInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      studioVideo.src = URL.createObjectURL(file);
+      trimStart = 0;
+      trimEnd = null;
+      document.getElementById('trimInfo').textContent = `Loaded: ${file.name}`;
+    });
+
+    document.getElementById('videoSpeed').addEventListener('change', (e) => {
+      studioVideo.playbackRate = parseFloat(e.target.value);
+    });
+
+    document.getElementById('btnSetStart').addEventListener('click', () => {
+      trimStart = studioVideo.currentTime || 0;
+      document.getElementById('trimInfo').textContent =
+        `Start: ${trimStart.toFixed(1)}s • End: ${trimEnd !== null ? trimEnd.toFixed(1) + 's' : 'Auto'}`;
+    });
+
+    document.getElementById('btnSetEnd').addEventListener('click', () => {
+      trimEnd = studioVideo.currentTime || 0;
+      document.getElementById('trimInfo').textContent =
+        `Start: ${trimStart.toFixed(1)}s • End: ${trimEnd.toFixed(1)}s`;
+    });
+
+    studioVideo.addEventListener('timeupdate', () => {
+      if (trimEnd !== null && studioVideo.currentTime >= trimEnd) {
+        studioVideo.pause();
+        studioVideo.currentTime = trimStart;
+      }
+    });
+
+    document.getElementById('btnGrabFrame').addEventListener('click', () => {
+      if (!studioVideo.videoWidth) {
+        alert('මුලින්ම Video එකක් select කරන්න.');
+        return;
+      }
+      const tempCanvas = document.createElement('canvas');
+      tempCanvas.width = studioVideo.videoWidth;
+      tempCanvas.height = studioVideo.videoHeight;
+      tempCanvas.getContext('2d').drawImage(studioVideo, 0, 0);
+      const frameImg = new Image();
+      frameImg.onload = () => {
+        saveHistory();
+        bgImage = frameImg;
+        renderCanvas();
+        document.querySelector('[data-tab="photoTab"]').click();
+        photoStatus.textContent = 'Video frame එක Photo Editor එකට ගත්තා!';
+      };
+      frameImg.src = tempCanvas.toDataURL('image/png');
+    });
+
+    // Phone Permissions
+    let activeStream = null;
+    const permStatus = document.getElementById('permStatus');
+    const permPreview = document.getElementById('permPreview');
+
+    document.getElementById('btnReqMedia').addEventListener('click', async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        permStatus.textContent = 'මේ browser එකේ media access API support නැහැ.';
+        return;
+      }
+      try {
+        activeStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        permPreview.srcObject = activeStream;
+        permPreview.style.display = 'block';
+        permStatus.textContent = '✅ Camera සහ Microphone permission සාර්ථකව ලැබුණා!';
+      } catch (err) {
+        permStatus.textContent = `❌ Permission deny වුණා හෝ error එකක්: ${err.message}`;
+      }
+    });
+
+    document.getElementById('btnReqGallery').addEventListener('click', () => {
+      photoInput.click();
+      permStatus.textContent = '🖼 Gallery / Files picker open කළා.';
+    });
+
+    document.getElementById('btnStopStream').addEventListener('click', () => {
+      if (activeStream) {
+        activeStream.getTracks().forEach(t => t.stop());
+        activeStream = null;
+      }
+      permPreview.style.display = 'none';
+      permStatus.textContent = '⏹ Camera/Mic stream නැවැත්තුවා.';
+    });
+
+    // AI Assistant (Built-in Studio Generator + Optional Gemini API)
+    const aiOutput = document.getElementById('aiOutput');
+    const keyInput = document.getElementById('geminiKey');
+    const savedKey = localStorage.getItem('sadaru_gemini_key');
+    if (savedKey) keyInput.value = savedKey;
+
+    document.getElementById('btnSaveKey').addEventListener('click', () => {
+      localStorage.setItem('sadaru_gemini_key', keyInput.value.trim());
+      aiOutput.textContent = 'API Key එක මේ phone browser එකේ save කළා.';
+    });
+
+    document.getElementById('btnAskLocalAi').addEventListener('click', () => {
+      const topic = document.getElementById('aiPrompt').value.trim() || 'සාමාන්‍ය ලස්සන post එකක්';
+      const ideas = [
+        `1. "${topic}" — අද දවසේ වටිනාම මොහොත! ✨`,
+        `2. හිතේ තියෙන දේ සරලව, ලස්සනට — ${topic} 💫`,
+        `3. අලුත් අත්දැකීමක්, අලුත් හිනාවක්! (${topic}) 🔥`,
+        `4. හැමදාම මතක තියෙන දවසක් — Sadaru Studio 💙`,
+        `5. Edit Tip: Background එක ටිකක් dark කරලා සුදු/කහ Sinhala font එක 48px+ තියන්න.`
+      ].join('\n\n');
+      aiOutput.textContent = ideas;
+      captionInput.value = `${topic} ✨`;
+    });
+
+    document.getElementById('btnAskGeminiApi').addEventListener('click', async () => {
+      const apiKey = keyInput.value.trim();
+      const promptText = document.getElementById('aiPrompt').value.trim();
+      if (!apiKey) {
+        aiOutput.textContent = 'Gemini API Key එකක් ඇතුළත් කරලා නැහැ. "Instant Studio Captions" ඔබන්න හෝ Key එක දාන්න.';
+        return;
+      }
+      if (!promptText) {
+        aiOutput.textContent = 'මුලින්ම prompt එකක් ලියන්න.';
+        return;
+      }
+      aiOutput.textContent = 'Gemini වෙතින් පිළිතුරු ලබාගනිමින් පවතී...';
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{
+                parts: [{
+                  text: `You are Sadaru Studio's helpful Sinhala creative assistant. Reply in clear Sinhala with attractive captions/ideas for: ${promptText}`
+                }]
+              }]
+            })
+          }
+        );
+        const data = await res.json();
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'පිළිතුරක් ලබාගන්න බැරි වුණා.';
+        aiOutput.textContent = reply;
+      } catch (err) {
+        aiOutput.textContent = `Error: ${err.message}`;
+      }
+    });
+
+    document.getElementById('btnOpenGeminiWeb').addEventListener('click', () => {
+      window.open('https://gemini.google.com/', '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('btnCopyAi').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(aiOutput.textContent);
+        photoStatus.textContent = 'AI result එක copy කළා!';
+      } catch {
+        photoStatus.textContent = 'Copy කරන්න බැරි වුණා — text එක select කරලා copy කරන්න.';
+      }
+    });
+
+    // Initial render
+    captionInput.value = captionState.text;
+    videoCaptionPreview.textContent = captionState.text;
+    renderCanvas();
+  </script>
+</body>
+</html>
